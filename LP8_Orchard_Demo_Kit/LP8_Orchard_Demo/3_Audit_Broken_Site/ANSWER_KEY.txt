@@ -1,0 +1,46 @@
+LP8 AUDIT DEMO: eight planted problems (DT 8.5, the 6-step audit)
+===================================================================
+Run the audit in this order. Each defect is found by a specific step.
+
+1. index.html  <img> has no alt attribute (the cherries picture)
+   Found by: Step 1 (HTML validator error) and Step 4 (Lighthouse: "Image elements do not have [alt] attributes")
+   Fix: alt="Two red cherries hanging from a branch with a green leaf"
+
+2. about.html  <html> has no lang attribute
+   Found by: Step 1 (validator warning) and Step 4 (Lighthouse: "<html> element does not have a [lang] attribute")
+   Fix: <html lang="en">
+
+3. css/style.css  .intro color #A9B0BC on the page background (about 2.1:1)
+   Found by: Step 3 (WebAIM contrast checker) and Step 4 (Lighthouse contrast failure on every .intro paragraph)
+   Fix: color: var(--color-text);   (13.46:1)
+
+4. css/style.css  the *:focus-visible rule is gone, and *:focus { outline: none; } remains
+   Found by: Step 5 (keyboard test: Tab through the page and you cannot see where you are). Lighthouse does NOT catch this.
+   Fix: restore *:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+        and the white ring for header and footer.
+
+5. contact.html  the email label says for="mail" but the input's id is "email" (label not connected)
+   Found by: Step 4 (Lighthouse: "Form elements do not have associated labels"), Step 5 (clicking the label does not focus the field) and Step 6 (screen reader announces the field with no name)
+   Fix: for="email"
+
+6. about.html  heading jumps from h2 to h4 ("The Early Years")
+   Found by: Step 1 (validator error: skipping a heading level), Step 4 (Lighthouse: "Heading elements are not in a sequentially-descending order") and Step 6 (headings list)
+   Fix: change the h4 to h3
+
+7. about.html  link text "click here"
+   Found by: Step 6 (screen reader links list reads "click here" with no context). Lighthouse accessibility does not catch it.
+   Fix: <a href="index.html">Back to the home page</a>
+
+8. (bonus) index.html  skip link points to #content, but no element has id="content"
+   Found by: Step 5 (Tab once, press Enter, nothing moves; with the focus ring removed you also cannot see the skip link appear)
+   Fix: href="#main"
+
+Notes
+- Accessibility scores I measured with Lighthouse (headless Chrome, served from localhost, no internet fonts):
+    index.html 91 (image-alt, skip-link)
+    about.html 88 (color-contrast, heading-order, html-has-lang)
+    contact.html 90 (color-contrast, label)
+    2_Finished_Reference: 100 on all three pages.
+  Scores shift with Lighthouse and Chrome versions, so run it once yourself before recording.
+- Lighthouse does not catch defects 4 and 7. That is the point of Steps 5 and 6.
+- Run it on a hosted page for the video to match the assignment (GitHub Pages), not localhost.

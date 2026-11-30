@@ -1,0 +1,274 @@
+/* ==========================================================
+   Door County Cherry Orchard - style.css
+   LP8 finished reference: custom properties, type scale,
+   Google Fonts, nav + focus states, backgrounds, forms.
+
+   CONTRAST LOG (WCAG 1.4.3 needs 4.5:1 for text, 1.4.11 needs 3:1 for UI)
+   text    #1E2D3D on bg      #F7FBFC  13.46:1
+   muted   #4B5563 on bg      #F7FBFC   7.25:1
+   primary #0D7A8A on bg      #F7FBFC   4.84:1   (headings, focus ring)
+   accent  #C04020 on bg      #F7FBFC   5.05:1   (links)
+   white   #FFFFFF on primary #0D7A8A   5.04:1   (nav hover, buttons)
+   white   #FFFFFF on dark    #0B3D54  11.60:1   (header, footer)
+   See ../CONTRAST_TABLE.md for every pair.
+   ========================================================== */
+
+/* ===== BOX-SIZING RESET ===== */
+/* The assignment wants this as the FIRST rule */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ===== CSS CUSTOM PROPERTIES ===== */
+/* Define the design system once. Change a value here and every page updates. */
+:root {
+  /* Colors */
+  --color-primary:      #0D7A8A;   /* teal */
+  --color-primary-dark: #0B3D54;   /* navy: header, footer, buttons */
+  --color-accent:       #C04020;   /* cherry red: links, hover */
+  --color-highlight:    #F2C14E;   /* gold: current-page marker on navy */
+  --color-text:         #1E2D3D;
+  --color-muted:        #4B5563;
+  --color-bg:           #F7FBFC;
+  --color-surface:      #EAF6F8;
+  --color-border:       #5F7480;   /* 4.7:1 on white, passes the 3:1 rule for form borders */
+  --color-error:        #9B1C1C;
+  --color-white:        #FFFFFF;
+  /* Typography: three-layer stacks (web font, system fallback, generic) */
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body:    "Open Sans", Arial, sans-serif;
+  /* Spacing and shape */
+  --space-sm: 0.75rem;
+  --space-md: 1.5rem;
+  --space-lg: 3rem;
+  --radius:   6px;
+}
+
+/* ===== GLOBAL / BASE ===== */
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;                 /* 16px base */
+  line-height: 1.6;                /* unitless: scales with the font; meets WCAG 1.4.12 */
+}
+img { max-width: 100%; height: auto; }
+ul { padding-left: var(--space-md); }
+li { line-height: 1.8; }
+
+/* ===== TYPOGRAPHY ===== */
+/* One scale, all in rem so it respects the user's browser font size (WCAG 1.4.4) */
+h1, h2, h3 { font-family: var(--font-heading); color: var(--color-primary); }
+h1 { font-size: 2.5rem; font-weight: 700; line-height: 1.2; margin: 0 0 var(--space-sm); }
+h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.3; margin: var(--space-md) 0 0.5rem; }
+h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.4; margin: 0 0 0.5rem; }
+p  { font-size: 1rem; margin: 0 0 1rem; color: var(--color-muted); }
+small { font-size: 0.875rem; }
+.intro { font-size: 1.15rem; font-weight: 700; color: #A9B0BC; }   /* DEFECT 3: low contrast */
+
+/* ===== LAYOUT ===== */
+/* The container pattern: never wider than 1100px, centered, with side padding */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+main > .container { padding-top: var(--space-md); padding-bottom: var(--space-lg); }
+
+/* ===== FOCUS STYLES ===== */
+/* :focus fires for mouse AND keyboard; :focus-visible fires for keyboard only */
+*:focus { outline: none; }            /* DEFECT 4: outline removed and never replaced */
+/* The ring must contrast with its background: white on the navy header and footer */
+
+/* ===== LINKS ===== */
+/* LVHA order. Hover and focus-visible are always styled together. */
+a:link    { color: var(--color-accent); }
+a:visited { color: #8B3A62; }
+a:hover,
+a:focus-visible { color: #8B1A1A; text-decoration: underline; }
+a:active  { color: #5A0F0F; }
+
+/* ===== SKIP NAVIGATION ===== */
+/* Hidden off screen until a keyboard user tabs to it */
+.skip-link:link,
+.skip-link:visited {
+  position: absolute;
+  top: -100%;                        /* off screen by default */
+  left: 0;
+  z-index: 999;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  text-decoration: none;
+}
+.skip-link:focus-visible { top: 0; outline-color: var(--color-white); }  /* snaps into view for keyboard users */
+
+/* ===== HEADER AND NAVIGATION ===== */
+header { background-color: var(--color-primary-dark); }
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+header p {
+  margin: 0;
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+nav ul {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* nav a:link and nav a:visited: a plain "nav a" loses to a:link (specificity) */
+nav a:link,
+nav a:visited {
+  display: block;                    /* whole padded area is clickable */
+  padding: 0.75rem 1.25rem;
+  color: var(--color-white);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;   /* reserves space so the current marker doesn't shift layout */
+}
+nav a:hover,
+nav a:focus-visible {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  text-decoration: underline;
+}
+/* aria-current: the HTML attribute from LP3 doubles as a CSS hook */
+nav a[aria-current="page"] { border-bottom-color: var(--color-highlight); }
+
+/* ===== BACKGROUNDS ===== */
+.hero {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 4rem 0;
+}
+.hero h1,
+.hero p,
+.hero .intro { color: var(--color-white); }
+/* Image with a dark overlay: gradient listed first sits on top */
+.hero-photo {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    url("../images/hero.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.surface {
+  background-color: var(--color-surface);
+  padding: var(--space-lg) 0;
+}
+.surface h2 { margin-top: 0; }
+
+/* ===== COMPONENTS ===== */
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  background-color: #B3202A;
+  color: var(--color-white);
+  border-radius: 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.button:link,
+.button:visited {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-primary-dark);
+  color: var(--color-white);
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 700;
+}
+.button:hover,
+.button:focus-visible {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.cards { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+.card {
+  flex: 1 1 14rem;
+  padding: var(--space-md);
+  background-color: var(--color-white);
+  border: 1px solid #C9D6DA;
+  border-radius: 8px;
+}
+.card p { margin: 0; }
+.highlight { background-color: var(--color-surface); border-color: var(--color-primary); }
+
+/* ===== TABLE ===== */
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; font-weight: 700; padding-bottom: 0.5rem; }
+th, td { border: 1px solid #C9D6DA; padding: 0.5rem 0.75rem; text-align: left; }
+th { background-color: var(--color-surface); }
+
+/* ===== FORMS ===== */
+/* Browsers style form controls their own way. Reset them to match the page. */
+form {
+  display: flex;
+  flex-direction: column;          /* label above input */
+  gap: var(--space-md);
+  max-width: 36rem;
+}
+.form-field { display: flex; flex-direction: column; gap: 0.35rem; }
+label { font-weight: 700; color: var(--color-text); }
+
+input:not([type="checkbox"]),
+textarea,
+select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  font-family: inherit;            /* use the page font, not the system default */
+  font-size: 1rem;
+  color: inherit;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+textarea { resize: vertical; }
+
+.form-check { display: flex; align-items: center; gap: 0.5rem; }
+.form-check input { width: 1.25rem; height: 1.25rem; accent-color: var(--color-primary); }
+
+/* Error state: text carries the message, color only supports it (WCAG 1.4.1) */
+.error-text { margin: 0; color: var(--color-error); font-weight: 700; }
+input[aria-invalid="true"] { border: 2px solid var(--color-error); }
+
+button[type="submit"] {
+  align-self: flex-start;
+  padding: 0.75rem 2rem;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+button[type="submit"]:hover,
+button[type="submit"]:focus-visible { background-color: var(--color-accent); }
+
+/* ===== FOOTER ===== */
+footer { background-color: var(--color-primary-dark); padding: 1rem 0; }
+footer p { margin: 0; color: var(--color-white); font-size: 0.9rem; }
+footer a:link, footer a:visited { color: var(--color-white); }
+
+/* ===== UTILITIES ===== */
+@media (max-width: 600px) {
+  header .container { flex-direction: column; gap: 0.5rem; }
+  nav ul { flex-wrap: wrap; justify-content: center; }
+  .hero { padding: 2.5rem 0; }
+  h1 { font-size: 2rem; }
+  th, td { padding: 0.4rem 0.4rem; font-size: 0.875rem; }   /* keeps the 4-column table inside 375px */
+}
