@@ -9,7 +9,8 @@
   <link rel="stylesheet" href="styles.css">
 
 </head>
-<body>
+<body class="container">
+  
   <!-- Skip link for keyboard and screen reader users (targets id="main") -->
   <a href="#main">Skip to main content</a>
 
@@ -18,25 +19,36 @@
     <p>Door County Cherry Orchard</p>
     <!-- Main navigation: identical on every page -->
     <nav aria-label="Main navigation">
-      <ul>
+      <ul class="nav">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="contact2.html">Contact 2</a></li>
+        <li><a href="index.html">Maps</a></li>
+        <li><a href="about.html">Events</a></li>
+        <li><a href="contact.html">Gallery</a></li>
+        <li><a href="contact2.html">Registration</a></li>
       </ul>
     </nav>
   </header>
 
+  
   <main id="main">
     <!-- Hero area: one h1 per page -->
     <section>
       <h1>Welcome to the Orchard</h1>
+
+
+      
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eos sequi sed beatae consequuntur nihil qui laudantium, rerum obcaecati sunt? Soluta aliquid corrupti doloribus sequi nesciunt nulla quibusdam commodi consequuntur perferendis.</div>
       <p class="intro highlight">Family-grown Montmorency cherries, picked fresh every summer on the shores of Green Bay in <em>Door County</em>, Wisconsin.</p>
       <p>Look for the <span>U-Pick</span> signs along the rows from mid-July.</p>
       <p><a href="contact.html">Plan your visit</a></p>
     </section>
 
-    <img src="images/cherries.svg" alt="Two red cherries hanging from a branch with a green leaf" width="400" height="240">
+    <img src="images/cherries.svg" alt="Two red cherries hanging from a branch with a green leaf" width="400" height="240" class="hidden">Insert some text here
+<img src="images/cherries.svg" alt="Two red cherries hanging from a branch with a green leaf" width="400" height="240">
+<img src="images/cherries.svg" alt="Two red cherries hanging from a branch with a green leaf" width="400" height="240">
 
     <h2 class="highlight">What We Offer</h2>
     <!-- Wrapper div: this is the flex container for the three cards (give it a class) -->
@@ -56,13 +68,15 @@
     </div>
 
     <h2 class="highlight">Why Door County?</h2>
-    <p>The cool water of the bay protects the blossoms from late frosts, which is why this peninsula grows some of the best tart cherries in the country.</p>
-    <p>That same water keeps summer evenings mild, so the fruit ripens slowly and builds its flavor.</p>
+    <p class="p-spacing">The cool water of the bay protects the blossoms from late frosts, which is why this peninsula grows some of the best tart cherries in the country.</p>
+    <p class="p-spacing">That same water keeps summer evenings mild, so the fruit ripens slowly and builds its flavor.</p>
   </main>
 
   <!-- Site footer: identical on every page -->
   <footer>
     <p>&copy; 2026 Door County Cherry Orchard. For educational use.</p>
   </footer>
+
+ 
 </body>
 </html>
