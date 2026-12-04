@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - Door County Cherry Orchard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Skip link for keyboard and screen reader users (targets id="main") -->
+    <a href="#main">Skip to main content</a>
+
+    <!-- Site header: identical on every page. Logo text and nav are siblings, so header can become a flex container. -->
+    <header>
+      <p>Wisconsin Sports Teams</p>
+      <!-- Main navigation: identical on every page -->
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="brewers.html">Milwaukee Brewers</a></li>
+          <li><a href="packers.html">Green Bay Packers</a></li>
+          <li><a href="bucks.html">Milwaukee Bucks</a></li>
+          <li><a href="lakeshore.html">Lakeshore College</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero area: one h1 per page -->
+      <section>
+        <h1>Welcome to the Wisconsin Professional Sports Page site</h1>
+      </section>
+
+      <section id="buildimage">
+        <h3>Green Bay Packers</h3>
+        <img
+          src="images/packers.png"
+          width="450px
+          alt="logo for the green bay packers football team"
+        />
+        <img
+          src="images/packers.png"
+          width="450px"
+          alt="logo for the green bay packers football team"
+        />
+
+        <h3>Milwaukee Brewers</h3>
+        <img
+          src="images/brewers.png"
+          alt="logo for the milwaukee brewers baseball team"
+        />
+
+        <h3>Milwaukee Bucks</h3>
+        <img
+          src="images/bucks.png"
+          alt="logo for the milwaukee bucks basketball team"
+        />
+      </section>
+
+      <section id="buildcard">
+        <h2>What We Have</h2>
+        <!-- Wrapper div: this is the flex container for the three cards (give it a class) -->
+        <div>
+          <div class="card">
+            <h3>Green Bay Packers</h3>
+            <img
+              src="images/packers.png"
+              alt="logo for the green bay packers football team"
+            />
+            <p>NFL - National Football League team</p>
+          </div>
+          <div class="card">
+            <h3>Milwaukee Brewers</h3>
+            <img
+              src="images/brewers.png"
+              alt="logo for the milwaukee brewers baseball team"
+            />
+            <p>MLB - Major lague Baseball team</p>
+          </div>
+          <div class="card">
+            <h3>Milwaukee Bucks</h3>
+            <img
+              src="images/bucks.png"
+              alt="logo for the milwaukee bucks basketball team"
+            />
+            <p>NBA - National Basketball Association team</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Site footer: identical on every page -->
+    <footer>
+      <p>&copy; 2026 Wisconsin Professional Sports. For educational use.</p>
+    </footer>
+  </body>
+</html>

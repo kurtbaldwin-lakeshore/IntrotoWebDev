@@ -1,0 +1,159 @@
+/* ==========================================================
+   Door County Cherry Orchard - style.css
+   LP7 finished reference: one external stylesheet for all pages
+   ========================================================== */
+
+/* 1. Box-sizing reset: always the FIRST rule (DT 7.3).
+   Declared width now includes padding and border. */
+* { box-sizing: border-box; }
+
+/* 2. Element selectors (DT 7.1): style every instance of a tag */
+body {
+  background-color: #F7FBFC;
+  font-family: Arial, sans-serif;
+  margin: 0;                       /* remove the browser's default 8px */
+}
+
+h1 { font-size: 2.5rem; color: #0B3D54; }
+h2 { font-size: 1.8rem; color: #0D7A8A; margin: 2rem 0 0.5rem 0; }  /* TRouBLe: top right bottom left */
+h3 { font-size: 1.3rem; color: #0D7A8A; margin: 0 0 0.5rem 0; }
+
+/* Comma selector: same font for all three headings in one rule */
+h1, h2, h3 { font-family: Georgia, serif; }
+
+p  { font-size: 1rem; line-height: 1.6; color: #4B5563; }
+li { line-height: 1.8; }
+ul { padding-left: 1.5rem; }
+img { max-width: 100%; height: auto; }
+
+/* 3. Layout of the page area. margin: 0 auto centers a block that has a max-width */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 2rem;       /* top | left+right | bottom */
+}
+
+/* 4. Links and pseudo-classes (DT 7.2). Order matters: LVHA */
+a:link    { color: #C04020; }
+a:visited { color: #8B3A62; }
+a:hover,
+a:focus   { color: #8B1A1A; text-decoration: underline; }   /* ALWAYS style :focus with :hover */
+a:active  { color: #5A0F0F; }
+
+/* 5. Header and navigation with Flexbox (DT 7.4) */
+header {
+  display: flex;                    /* logo and nav become flex items in a row */
+  justify-content: space-between;   /* logo left, nav right */
+  align-items: center;              /* vertically centered on the cross axis */
+  background-color: #0B3D54;
+  padding: 1rem 1.5rem;
+}
+
+header p {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+nav ul {
+  display: flex;                    /* list items go side by side */
+  gap: 1rem;                        /* space between items */
+  list-style: none;                 /* remove bullets */
+  margin: 0;
+  padding: 0;
+}
+
+/* Specificity note: a:link is (0,1,1), which beats a plain "nav a" (0,0,2).
+   Using nav a:link and nav a:visited raises this rule so the white text wins. */
+nav a:link,
+nav a:visited {
+  display: block;                   /* so padding gives a bigger click target */
+  padding: 0.5rem 1rem;
+  color: #FFFFFF;
+  font-weight: bold;
+  text-decoration: none;            /* underline replaced by the hover/focus change below */
+}
+
+nav a:hover,
+nav a:focus {
+  background-color: #0D7A8A;
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+/* 6. Class selectors (DT 7.2): reusable hooks added in the HTML */
+.intro {
+  font-size: 1.15rem;
+  color: #0B3D54;
+  font-weight: bold;
+}
+
+/* Inline element given padding: needs inline-block (DT 7.4) */
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  background-color: #B3202A;
+  color: #FFFFFF;
+  border-radius: 1rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.button:link,
+.button:visited {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: #0B3D54;
+  color: #FFFFFF;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.button:hover,
+.button:focus {
+  background-color: #0D7A8A;
+  color: #FFFFFF;
+}
+
+/* 7. Cards: a flex container plus box-model rules (DT 7.3 and 7.4) */
+.cards {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;                  /* cards drop to the next row on narrow screens */
+}
+
+.card {
+  flex: 1 1 14rem;                  /* grow, shrink, minimum width */
+  border: 1px solid #C9D6DA;
+  border-radius: 8px;
+  padding: 1.5rem;                  /* shorthand: all four sides */
+  background-color: #FFFFFF;
+}
+
+.card p { margin: 0; }              /* descendant selector: only paragraphs inside a card */
+
+/* .highlight is added alongside .card: a second class stacks on the first */
+.highlight {
+  background-color: #EAF6F8;
+  border-color: #0D7A8A;
+}
+
+/* 8. Table (border-collapse removes the double lines) */
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; font-weight: bold; padding-bottom: 0.5rem; }
+th, td { border: 1px solid #C9D6DA; padding: 0.5rem 0.75rem; text-align: left; }
+th { background-color: #EAF6F8; }
+
+/* 9. Footer */
+footer {
+  background-color: #0B3D54;
+  padding: 1rem 1.5rem;
+}
+
+footer p {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,146 @@
+/* ==========================================================
+   Door County Cherry Orchard - style.css
+   LP7 finished reference: one external stylesheet for all pages
+   ========================================================== */
+
+/* 1. Box-sizing reset: always the FIRST rule (DT 7.3).
+   Declared width now includes padding and border. */
+* {
+  box-sizing: border-box;
+}
+
+/* 2. Element selectors (DT 7.1): style every instance of a tag */
+body {
+  background-color: #f7fbfc;
+  font-family: Arial, sans-serif;
+  margin: 0; /* remove the browser's default 8px */
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #0b3d54;
+}
+h2 {
+  font-size: 1.8rem;
+  color: #0d7a8a;
+  margin: 2rem 0 0.5rem 0;
+} /* TRouBLe: top right bottom left */
+h3 {
+  font-size: 1.3rem;
+  color: #0d7a8a;
+  margin: 0 0 0.5rem 0;
+}
+
+/* Comma selector: same font for all three headings in one rule */
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+}
+
+.intro {
+  font-size: 1.15rem;
+  color: #0d7a8a;
+  font-weight: 500;
+  background-color: red;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #4b5563;
+}
+li {
+  line-height: 1.8;
+}
+ul {
+  padding-left: 1.5rem;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 3. Layout of the page area. margin: 0 auto centers a block that has a max-width */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 2rem; /* top | left+right | bottom */
+}
+
+/* 4. Links and pseudo-classes (DT 7.2). Order matters: LVHA */
+
+*:focus-visible,
+a:hover {
+  color: aqua;
+  font-size: 2rem;
+}
+
+#firstparagraph {
+  background-color: antiquewhite;
+}
+
+.card {
+  border: 2px solid black;
+  border-radius: 8px;
+  background-color: goldenrod;
+}
+
+/* 5. Header and navigation with Flexbox (DT 7.4) */
+header {
+  background-color: #0b3d54;
+  padding: 1rem 1.5rem;
+}
+
+header p {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+nav ul {
+  list-style: none; /* remove bullets */
+  margin: 0;
+  padding: 0;
+}
+
+/* 6. Class selectors (DT 7.2): reusable hooks added in the HTML */
+
+/* Inline element given padding: needs inline-block (DT 7.4) */
+
+/* 7. Cards: a flex container plus box-model rules (DT 7.3 and 7.4) */
+
+/* .highlight is added alongside .card: a second class stacks on the first */
+
+/* 8. Table (border-collapse removes the double lines) */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+caption {
+  text-align: left;
+  font-weight: bold;
+  padding-bottom: 0.5rem;
+}
+th,
+td {
+  border: 1px solid #c9d6da;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+th {
+  background-color: #eaf6f8;
+}
+
+/* 9. Footer */
+footer {
+  background-color: #0b3d54;
+  padding: 1rem 1.5rem;
+}
+
+footer p {
+  margin: 0;
+  color: #ffffff;
+  font-size: 0.9rem;
+}

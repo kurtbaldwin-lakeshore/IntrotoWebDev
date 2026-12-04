@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Door County Cherry Orchard</title>
+  <!-- Inline styles only, like the LP6 project. No embedded or external CSS yet. -->
+</head>
+<body style="background-color: #F7FBFC; font-family: Arial, sans-serif; margin: 0;">
+  <!-- Skip link for keyboard and screen reader users (targets id="main") -->
+  <a href="#main">Skip to main content</a>
+
+  <!-- Site header: identical on every page. Logo text and nav are siblings, so header can become a flex container. -->
+  <header style="background-color: #0B3D54; padding: 1rem;">
+    <p style="color: #FFFFFF; font-size: 1.25rem; font-weight: bold;">Door County Cherry Orchard</p>
+    <!-- Main navigation: identical on every page -->
+    <nav aria-label="Main navigation">
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        <li style="display: inline; margin-right: 1.5rem;"><a href="index.html" style="color: #FFFFFF; font-weight: bold;">Home</a></li>
+        <li style="display: inline; margin-right: 1.5rem;"><a href="about.html" style="color: #FFFFFF; font-weight: bold;">About</a></li>
+        <li style="display: inline; margin-right: 1.5rem;"><a href="contact.html" style="color: #FFFFFF; font-weight: bold;">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero area: one h1 per page -->
+    <section>
+      <h1 style="color: #0B3D54; font-size: 2.5rem;">Welcome to the Orchard</h1>
+      <p style="color: #4B5563; line-height: 1.6;">Family-grown Montmorency cherries, picked fresh every summer on the shores of Green Bay in <em>Door County</em>, Wisconsin.</p>
+      <p style="color: #4B5563; line-height: 1.6;">Look for the <span>U-Pick</span> signs along the rows from mid-July.</p>
+      <p style="color: #4B5563; line-height: 1.6;"><a href="contact.html" style="color: #C04020;">Plan your visit</a></p>
+    </section>
+
+    <img src="images/cherries.svg" alt="Two red cherries hanging from a branch with a green leaf" width="400" height="240" style="max-width: 100%; height: auto;">
+
+    <h2 style="color: #0D7A8A; font-size: 1.8rem;">What We Offer</h2>
+    <!-- Wrapper div: this is the flex container for the three cards (give it a class) -->
+    <div>
+      <div>
+        <h3 style="color: #0D7A8A; font-size: 1.3rem;">U-Pick Cherries</h3>
+        <p style="color: #4B5563; line-height: 1.6;">Grab a bucket and pick your own, straight from the tree.</p>
+      </div>
+      <div>
+        <h3 style="color: #0D7A8A; font-size: 1.3rem;">Pies &amp; Jams</h3>
+        <p style="color: #4B5563; line-height: 1.6;">Baked fresh each morning in our farmhouse kitchen.</p>
+      </div>
+      <div>
+        <h3 style="color: #0D7A8A; font-size: 1.3rem;">Orchard Tours</h3>
+        <p style="color: #4B5563; line-height: 1.6;">Weekend wagon rides through the blossoms and the rows.</p>
+      </div>
+    </div>
+
+    <h2 style="color: #0D7A8A; font-size: 1.8rem;">Why Door County?</h2>
+    <p style="color: #4B5563; line-height: 1.6;">The cool water of the bay protects the blossoms from late frosts, which is why this peninsula grows some of the best tart cherries in the country.</p>
+    <p style="color: #4B5563; line-height: 1.6;">That same water keeps summer evenings mild, so the fruit ripens slowly and builds its flavor.</p>
+  </main>
+
+  <!-- Site footer: identical on every page -->
+  <footer style="background-color: #0B3D54; padding: 1rem;">
+    <p style="color: #FFFFFF; font-size: 0.9rem;">&copy; 2026 Door County Cherry Orchard. For educational use.</p>
+  </footer>
+</body>
+</html>

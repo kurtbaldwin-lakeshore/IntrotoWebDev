@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - Door County Cherry Orchard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Skip link for keyboard and screen reader users (targets id="main") -->
+    <a href="#main">Skip to main content</a>
+
+    <!-- Site header: identical on every page. Logo text and nav are siblings, so header can become a flex container. -->
+    <header>
+      <p>Door County Cherry Orchard</p>
+      <!-- Main navigation: identical on every page -->
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero area: one h1 per page -->
+      <section>
+        <h1>Welcome to the Orchard</h1>
+        <p class="intro">
+          Family-grown Montmorency cherries, picked fresh every summer on the
+          shores of Green Bay in <em>Door County</em>, Wisconsin.
+        </p>
+        <p>
+          Look for the <span class="badge">U-Pick</span> signs along the rows
+          from mid-July.
+        </p>
+        <p><a href="contact.html" class="button">Plan your visit</a></p>
+      </section>
+
+      <img
+        class="hidden"
+        src="images/cherries.svg"
+        alt="Two red cherries hanging from a branch with a green leaf"
+        width="400"
+        height="240"
+      />
+
+      <h2>What We Offer</h2>
+      <!-- Wrapper div: this is the flex container for the three cards (give it a class) -->
+      <div class="cards">
+        <div class="card">
+          <h3>U-Pick Cherries</h3>
+          <p>Grab a bucket and pick your own, straight from the tree.</p>
+        </div>
+        <div class="card highlight">
+          <h3>Pies &amp; Jams</h3>
+          <p>Baked fresh each morning in our farmhouse kitchen.</p>
+        </div>
+        <div class="card">
+          <h3>Orchard Tours</h3>
+          <p>Weekend wagon rides through the blossoms and the rows.</p>
+        </div>
+      </div>
+
+      <h2>Why Door County?</h2>
+      <p>
+        The cool water of the bay protects the blossoms from late frosts, which
+        is why this peninsula grows some of the best tart cherries in the
+        country.
+      </p>
+      <p>
+        That same water keeps summer evenings mild, so the fruit ripens slowly
+        and builds its flavor.
+      </p>
+    </main>
+
+    <!-- Site footer: identical on every page -->
+    <footer>
+      <p>&copy; 2026 Door County Cherry Orchard. For educational use.</p>
+    </footer>
+  </body>
+</html>
