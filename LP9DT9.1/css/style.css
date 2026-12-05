@@ -56,7 +56,7 @@ body {
   line-height: 1.6; /* unitless: scales with the font; meets WCAG 1.4.12 */
 }
 img {
-  width: 1000px;
+  max-width: 100%;
   height: auto;
 }
 ul {
@@ -109,7 +109,7 @@ small {
 /* ===== LAYOUT ===== */
 /* The container pattern: never wider than 1100px, centered, with side padding */
 .container {
-  width: 1100px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 0 var(--space-md);
 }
@@ -188,11 +188,23 @@ header p {
 }
 nav ul {
   display: flex;
+  flex-direction: row;
   gap: 0.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
+
+@media (max-width: 554px) {
+  nav ul {
+    flex-direction: column;
+  }
+
+  .hero {
+    height: 100vh;
+  }
+}
+
 /* nav a:link and nav a:visited: a plain "nav a" loses to a:link (specificity) */
 nav a:link,
 nav a:visited {
