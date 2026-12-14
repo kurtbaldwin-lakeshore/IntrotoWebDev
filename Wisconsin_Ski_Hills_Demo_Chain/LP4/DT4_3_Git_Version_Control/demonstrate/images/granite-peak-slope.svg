@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="slopeTitle">
+  <title id="slopeTitle">Wisconsin Ski Slope and Pine Ridge</title>
+  <rect width="800" height="420" fill="#0B3D54"/>
+  <polygon points="0,240 240,130 500,220 800,120 800,420 0,420" fill="#1D6F8A"/>
+  <path d="M0,255 Q390,195 800,310 L800,420 L0,420 Z" fill="#F8FAFC"/>
+  <g fill="#14532D">
+    <polygon points="90,205 60,265 120,265"/>
+    <polygon points="150,225 125,275 175,275"/>
+    <polygon points="690,235 660,300 720,300"/>
+  </g>
+  <text x="32" y="384" fill="#0B3D54" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Granite Peak &#8212; Wausau, WI</text>
+</svg>

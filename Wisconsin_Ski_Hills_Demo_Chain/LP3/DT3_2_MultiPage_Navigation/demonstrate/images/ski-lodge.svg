@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="lodgeTitle">
+  <title id="lodgeTitle">Timber Ski Chalet and Winter Ridge</title>
+  <rect width="800" height="420" fill="#0F2933"/>
+  <polygon points="0,250 400,150 800,250 800,420 0,420" fill="#E2E8F0"/>
+  <rect x="260" y="175" width="280" height="125" rx="6" fill="#7C2D12"/>
+  <polygon points="240,180 400,105 560,180" fill="#0B3D54"/>
+  <rect x="375" y="235" width="50" height="65" fill="#FCD34D"/>
+  <text x="32" y="384" fill="#0B3D54" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Base Lodge &amp; Lesson Hub</text>
+</svg>

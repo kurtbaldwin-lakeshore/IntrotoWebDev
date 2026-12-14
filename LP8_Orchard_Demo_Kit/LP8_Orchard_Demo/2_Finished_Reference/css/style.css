@@ -47,10 +47,11 @@ body {
   margin: 0;
   background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-body);
+  font-family: 'var(--font-body)';
   font-size: 1rem;                 /* 16px base */
   line-height: 1.6;                /* unitless: scales with the font; meets WCAG 1.4.12 */
 }
+
 img { max-width: 100%; height: auto; }
 ul { padding-left: var(--space-md); }
 li { line-height: 1.8; }
@@ -68,9 +69,10 @@ small { font-size: 0.875rem; }
 /* ===== LAYOUT ===== */
 /* The container pattern: never wider than 1100px, centered, with side padding */
 .container {
-  max-width: 1100px;
+  max-width: 800px;
   margin: 0 auto;
   padding: 0 var(--space-md);
+  border: 1px dotted gray;
 }
 main > .container { padding-top: var(--space-md); padding-bottom: var(--space-lg); }
 

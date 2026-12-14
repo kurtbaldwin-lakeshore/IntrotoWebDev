@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="nordicTitle">
+  <title id="nordicTitle">Groomed Nordic Trail in Northern Wisconsin</title>
+  <rect width="800" height="420" fill="#14532D"/>
+  <rect x="0" y="210" width="800" height="210" fill="#F1F5F9"/>
+  <path d="M120,420 Q340,310 520,210" fill="none" stroke="#0D7A8A" stroke-width="5"/>
+  <path d="M220,420 Q410,315 570,210" fill="none" stroke="#0D7A8A" stroke-width="5"/>
+  <polygon points="110,80 70,215 150,215" fill="#166534"/>
+  <polygon points="640,70 595,215 685,215" fill="#166534"/>
+  <text x="32" y="384" fill="#0B3D54" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Groomed Winter Trails &#8212; Wisconsin</text>
+</svg>

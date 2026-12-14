@@ -2,6 +2,13 @@
    Door County Cherry Orchard - style.css
    LP8 starting point: the LP7 stylesheet, unchanged (hard-coded hex values, no custom properties)
    ========================================================== */
+:root {
+ --primary-color: #0b3d54;
+ --primary-color2: 11, 61, 84;
+ --secondary-color: #0D7A8A;
+ --white-color: #FFFFFF;
+
+}
 
 /* ===== RESET ===== */
 /* Box-sizing reset: always the FIRST rule (DT 7.3).
@@ -16,9 +23,9 @@ body {
   margin: 0;                       /* remove the browser's default 8px */
 }
 
-h1 { font-size: 2.5rem; color: #0B3D54; }
-h2 { font-size: 1.8rem; color: #0D7A8A; margin: 2rem 0 0.5rem 0; }  /* TRouBLe: top right bottom left */
-h3 { font-size: 1.3rem; color: #0D7A8A; margin: 0 0 0.5rem 0; }
+h1 { font-size: 2.5rem; color: rgb(var(--primary-color2)); }
+h2 { font-size: 1.8rem; color: var(--secondary-color); margin: 2rem 0 0.5rem 0; }  /* TRouBLe: top right bottom left */
+h3 { font-size: 1.3rem; color: var(--secondary-color); margin: 0 0 0.5rem 0; }
 
 /* Comma selector: same font for all three headings in one rule */
 h1, h2, h3 { font-family: Georgia, serif; }
@@ -46,12 +53,12 @@ a:active  { color: #5A0F0F; }
 
 /* Global focus ring: one rule covers every interactive element on every page */
 *:focus-visible {
-  outline: 3px solid #0D7A8A;
+  outline: 3px solid var(--secondary-color);
   outline-offset: 2px;
 }
 
 /* The ring must contrast with its background, so it turns white on the dark header */
-header *:focus-visible { outline-color: #FFFFFF; }
+header *:focus-visible { outline-color: var(--white-color); }
 
 /* ===== HEADER AND NAVIGATION ===== */
 /* Flexbox (DT 7.4) */
@@ -59,13 +66,13 @@ header {
   display: flex;                    /* logo and nav become flex items in a row */
   justify-content: space-between;   /* logo left, nav right */
   align-items: center;              /* vertically centered on the cross axis */
-  background-color: #0B3D54;
+  background-color: var(--primary-color);
   padding: 1rem 1.5rem;
 }
 
 header p {
   margin: 0;
-  color: #FFFFFF;
+  color: var(--white-color);
   font-size: 1.25rem;
   font-weight: bold;
 }
@@ -84,15 +91,15 @@ nav a:link,
 nav a:visited {
   display: block;                   /* so padding gives a bigger click target */
   padding: 0.5rem 1rem;
-  color: #FFFFFF;
+  color: var(--white-color);
   font-weight: bold;
   text-decoration: none;            /* underline replaced by the hover/focus change below */
 }
 
 nav a:hover,
 nav a:focus-visible {
-  background-color: #0D7A8A;
-  color: #FFFFFF;
+  background-color: var(--secondary-color);
+  color: var(--white-color);
   text-decoration: underline;
 }
 
@@ -100,7 +107,7 @@ nav a:focus-visible {
 /* Class selectors (DT 7.2): reusable hooks added in the HTML */
 .intro {
   font-size: 1.15rem;
-  color: #0B3D54;
+  color: var(--primary-color);
   font-weight: bold;
 }
 
@@ -109,7 +116,7 @@ nav a:focus-visible {
   display: inline-block;
   padding: 0.1rem 0.6rem;
   background-color: #B3202A;
-  color: #FFFFFF;
+  color: var(--white-color);
   border-radius: 1rem;
   font-size: 0.9rem;
   font-weight: bold;
@@ -119,8 +126,8 @@ nav a:focus-visible {
 .button:visited {
   display: inline-block;
   padding: 0.75rem 1.5rem;
-  background-color: #0B3D54;
-  color: #FFFFFF;
+  background-color: var(--primary-color);
+  color: var(--white-color);
   border-radius: 6px;
   text-decoration: none;
   font-weight: bold;
@@ -128,8 +135,8 @@ nav a:focus-visible {
 
 .button:hover,
 .button:focus-visible {
-  background-color: #0D7A8A;
-  color: #FFFFFF;
+  background-color: var(--secondary-color);
+  color: var(--white-color);
 }
 
 /* ===== CARDS ===== */
@@ -145,7 +152,7 @@ nav a:focus-visible {
   border: 1px solid #C9D6DA;
   border-radius: 8px;
   padding: 1.5rem;                  /* shorthand: all four sides */
-  background-color: #FFFFFF;
+  background-color: var(--white-color);
 }
 
 .card p { margin: 0; }              /* descendant selector: only paragraphs inside a card */
@@ -153,7 +160,7 @@ nav a:focus-visible {
 /* .highlight is added alongside .card: a second class stacks on the first */
 .highlight {
   background-color: #EAF6F8;
-  border-color: #0D7A8A;
+  border-color: var(--secondary-color);
 }
 
 /* ===== TABLE ===== */
@@ -165,12 +172,12 @@ th { background-color: #EAF6F8; }
 
 /* ===== FOOTER ===== */
 footer {
-  background-color: #0B3D54;
+  background-color: var(--primary-color);
   padding: 1rem 1.5rem;
 }
 
 footer p {
   margin: 0;
-  color: #FFFFFF;
+  color: var(--white-color);
   font-size: 0.9rem;
 }

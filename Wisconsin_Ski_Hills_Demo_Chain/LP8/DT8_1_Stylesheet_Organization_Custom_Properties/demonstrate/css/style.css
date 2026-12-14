@@ -1,0 +1,121 @@
+/* ===== BOX-SIZING RESET ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ===== BASE STYLES ===== */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  background-color: #F7FBFC;
+  color: #1E2D3D;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #0B3D54;
+}
+
+h1 {
+  font-size: 2.25rem;
+  text-align: center;
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+p {
+  line-height: 1.6;
+}
+
+span {
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* ===== FIGURES ===== */
+figure {
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 1rem;
+  margin: 0;
+}
+
+/* ===== TABLES ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #CBD5E1;
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+}
+
+thead th {
+  background-color: #0B3D54;
+  color: #FFFFFF;
+}
+
+/* ===== CLASSES & IDS ===== */
+.season {
+  color: #C04020;
+}
+
+.gallery-grid {
+  background-color: #EAF6F8;
+}
+
+#comparison {
+  color: #0D7A8A;
+}
+
+/* ===== LINKS & FOCUS ===== */
+a:hover,
+a:focus-visible {
+  color: #C04020;
+  text-decoration: underline;
+}
+
+*:focus-visible {
+  outline: 3px solid #C04020;
+  outline-offset: 2px;
+}
+
+/* ===== PAGE LAYOUT ===== */
+#main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ===== NAVIGATION ===== */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+}
+
+/* ===== GALLERY LAYOUT ===== */
+.gallery-grid {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.gallery-grid figure {
+  flex: 1;
+  margin: 0;
+}

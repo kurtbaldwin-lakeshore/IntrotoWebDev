@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lessons &mdash; Wisconsin Ski Hills &amp; Winter Trails Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header>
+    <div class="container">
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="hills.html">Ski Hills</a></li>
+          <li><a href="conditions.html">Conditions</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="lessons.html" aria-current="page">Lessons</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container">
+      <h1>Ski &amp; Snowboard Lesson Inquiry</h1>
+      <p>Submit your skill level and preferred Wisconsin ski hill.</p>
+      <form action="#" method="post">
+        <label for="skier-name">Full Name:</label>
+        <input type="text" id="skier-name" name="skier_name" required>
+
+        <label for="skier-email">Email Address:</label>
+        <input type="email" id="skier-email" name="skier_email" required>
+
+        <fieldset>
+          <legend>Skill Level</legend>
+          <input type="radio" id="lvl-beginner" name="level" value="beginner">
+          <label for="lvl-beginner">Beginner</label>
+          <input type="radio" id="lvl-intermediate" name="level" value="intermediate">
+          <label for="lvl-intermediate">Intermediate</label>
+        </fieldset>
+
+        <label for="hill-select">Preferred Ski Hill:</label>
+        <select id="hill-select" name="hill">
+          <option value="">-- Select a hill --</option>
+          <optgroup label="Northwoods">
+            <option value="granite-peak">Granite Peak</option>
+          </optgroup>
+          <optgroup label="Southern Wisconsin">
+            <option value="cascade">Cascade Mountain</option>
+            <option value="tyrol-basin">Tyrol Basin</option>
+          </optgroup>
+        </select>
+
+        <label for="trail-notes">Lesson Goals &amp; Equipment Notes:</label>
+        <textarea id="trail-notes" name="notes" rows="4"></textarea>
+
+        <button type="submit">Submit Lesson Request</button>
+      </form>
+    </div>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; Wisconsin Ski Hills &amp; Winter Trails Guide</p>
+      <p>Trail Desk: <a href="tel:+19205550199">(920) 555-0199</a></p>
+      <p><a href="#main">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
